@@ -450,6 +450,11 @@ npm run db:deploy   # prisma migrate deploy against DIRECT_URL
 npm run db:seed     # admin, 6 categories, 15 sample products (idempotent)
 ```
 
+Switching between Neon and local PostgreSQL:
+- **Local dev (`server/.env`)**: keep the Neon `DATABASE_URL` / `DIRECT_URL` lines active, or comment them out and uncomment the local PostgreSQL pair. No code changes are needed.
+- **Docker Compose (root `.env`)**: uncommenting the Neon pair makes the app container use Neon; remove them to fall back to the bundled `db` service.
+- **Tests**: `TEST_DATABASE_URL` defaults to the local `shopscout_test` database. Point it (and `TEST_DIRECT_URL`) at a disposable Neon branch database if you want to test against Neon — never at the main database, because the suite truncates every table.
+
 Notes:
 - `?sslmode=require` is mandatory for Neon. If Prisma reports prepared-statement errors through the pooler, append `&pgbouncer=true&connection_limit=1` to the pooled `DATABASE_URL` (keep `DIRECT_URL` unchanged).
 - If you only want to pass a single URL, set both `DATABASE_URL` and `DIRECT_URL` to the **direct** Neon URL; `DIRECT_URL` also falls back to `DATABASE_URL` automatically when omitted.
