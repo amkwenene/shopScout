@@ -11,6 +11,7 @@ const serverRoot = path.resolve(__dirname, '..');
 
 const TEST_DATABASE_URL =
   process.env.TEST_DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/shopscout_test?schema=public';
+const TEST_DIRECT_URL = process.env.TEST_DIRECT_URL || TEST_DATABASE_URL;
 const ADMIN = { email: 'admin@shopscout.local', password: 'Admin@12345' };
 const JWT_SECRET = 'test-only-jwt-secret-that-is-at-least-32-characters-long';
 const PNG_BUFFER = Buffer.from(
@@ -27,6 +28,7 @@ const seedEnv = {
   ...process.env,
   NODE_ENV: 'test',
   DATABASE_URL: TEST_DATABASE_URL,
+  DIRECT_URL: TEST_DIRECT_URL,
   JWT_SECRET,
   ADMIN_USERNAME: 'admin',
   ADMIN_EMAIL: ADMIN.email,
@@ -38,6 +40,7 @@ const seedEnv = {
 before(async () => {
   process.env.NODE_ENV = 'test';
   process.env.DATABASE_URL = TEST_DATABASE_URL;
+  process.env.DIRECT_URL = TEST_DIRECT_URL;
   process.env.JWT_SECRET = JWT_SECRET;
   process.env.COOKIE_SECURE = 'false';
   process.env.TRUST_PROXY = 'false';

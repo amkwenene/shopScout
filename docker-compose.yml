@@ -26,7 +26,10 @@ services:
     environment:
       NODE_ENV: production
       PORT: 5000
-      DATABASE_URL: postgresql://${POSTGRES_USER:-shopscout}:${POSTGRES_PASSWORD:-shopscout_local_password}@db:5432/${POSTGRES_DB:-shopscout}?schema=public
+      # Override DATABASE_URL / DIRECT_URL in .env or the host environment to point
+      # the app at an external database such as Neon. Defaults to the bundled db service.
+      DATABASE_URL: ${DATABASE_URL:-postgresql://${POSTGRES_USER:-shopscout}:${POSTGRES_PASSWORD:-shopscout_local_password}@db:5432/${POSTGRES_DB:-shopscout}?schema=public}
+      DIRECT_URL: ${DIRECT_URL:-postgresql://${POSTGRES_USER:-shopscout}:${POSTGRES_PASSWORD:-shopscout_local_password}@db:5432/${POSTGRES_DB:-shopscout}?schema=public}
       JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-me-in-production-9f2b7c41a8e3d65f}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
       # Keep false for local HTTP access on localhost. Set true behind HTTPS.

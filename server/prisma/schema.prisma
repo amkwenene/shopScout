@@ -6,8 +6,11 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // Used by Prisma Migrate/Introspect. On Neon set this to the direct
+  // (non-pooled) connection string when DATABASE_URL uses the pooler.
+  directUrl = env("DIRECT_URL")
 }
 
 enum Role {

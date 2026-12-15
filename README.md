@@ -237,7 +237,8 @@ npm start         # Express serves API + built React app on http://localhost:500
 | --- | --- | --- |
 | `NODE_ENV` | `development` | `development`, `test` or `production` |
 | `PORT` | `5000` | API / production web server port |
-| `DATABASE_URL` | `postgresql://postgres:postgres@localhost:5432/shopscout?schema=public` | PostgreSQL connection string |
+| `DATABASE_URL` | `postgresql://postgres:postgres@localhost:5432/shopscout?schema=public` | PostgreSQL connection string used by Prisma and the API (pooled URL on Neon) |
+| `DIRECT_URL` | falls back to `DATABASE_URL` | Direct, non-pooled PostgreSQL connection string used by Prisma Migrate/Introspect (required on Neon when `DATABASE_URL` uses the pooler) |
 | `JWT_SECRET` | long random string | Signs JWT session tokens. **Minimum 32 characters**; use a unique random value in production |
 | `JWT_EXPIRES_IN` | `7d` | JWT lifetime (jsonwebtoken format) |
 | `COOKIE_SECURE` | `false` (default `true` when `NODE_ENV=production`) | Send cookies only over HTTPS. Set `true` in production behind TLS; keep `false` for local HTTP evaluation |
@@ -420,6 +421,40 @@ Relationships and rules:
 npm run db:reset
 npm run db:seed
 ```
+
+### Using Neon PostgreSQL (hosted database)
+
+Neon is serverless PostgreSQL and works with the existing Prisma setup. From the Neon dashboard copy **two** connection strings for your project/branch:
+
+- **Pooled** connection (`ep-xxxx-pooler.REGION.aws.neon.tech`) → `DATABASE_URL` (used by the API at runtime)
+- **Direct** connection (`ep-xxxx.REGION.aws.neon.tech`, no `-pooler`) → `DIRECT_URL` (used by `prisma migrate` / `seed`)
+
+Set them in `server/.env` for local development:
+
+```bash
+DATABASE_URL=postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require
+DIRECT_URL=postgresql://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/neondb?sslmode=require
+```
+
+Or in the root `.env` when using Docker Compose (the app container then uses Neon instead of the bundled `db` service):
+
+```bash
+DATABASE_URL=postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require
+DIRECT_URL=postgresql://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/neondb?sslmode=require
+```
+
+Then create the schema and seed data in Neon:
+
+```bash
+npm run db:deploy   # prisma migrate deploy against DIRECT_URL
+npm run db:seed     # admin, 6 categories, 15 sample products (idempotent)
+```
+
+Notes:
+- `?sslmode=require` is mandatory for Neon. If Prisma reports prepared-statement errors through the pooler, append `&pgbouncer=true&connection_limit=1` to the pooled `DATABASE_URL` (keep `DIRECT_URL` unchanged).
+- If you only want to pass a single URL, set both `DATABASE_URL` and `DIRECT_URL` to the **direct** Neon URL; `DIRECT_URL` also falls back to `DATABASE_URL` automatically when omitted.
+- Re-running `npm run db:seed` is non-destructive: admin/categories are ensured and sample products are only inserted when the catalogue is empty.
+- For managed hosting (Render/Railway/Fly/Vercel), add the same `DATABASE_URL` and `DIRECT_URL` variables to the service environment.
 
 ---
 

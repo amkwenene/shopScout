@@ -17,6 +17,7 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
+  DIRECT_URL: z.string().optional(),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters long'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   COOKIE_SECURE: optionalBoolean,
@@ -42,9 +43,17 @@ if (!parsed.success) {
 
 const data = parsed.data;
 const isProduction = data.NODE_ENV === 'production';
+const directUrl = data.DIRECT_URL?.trim() || data.DATABASE_URL;
+
+// Prisma reads DIRECT_URL from the environment when a schema declares
+// `directUrl`; fall back to DATABASE_URL when no separate direct connection
+// is configured (e.g. local PostgreSQL or a Neon direct-only setup).
+process.env.DIRECT_URL = directUrl;
 
 export const env = {
   ...data,
+  DIRECT_URL: directUrl,
+  directUrl,
   isProduction,
   isTest: data.NODE_ENV === 'test',
   cookieSecure: data.COOKIE_SECURE === undefined ? isProduction : data.COOKIE_SECURE,
