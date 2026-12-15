@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+client/dist/
+server/public/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+server/.env
+client/.env
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Runtime data
+server/uploads/*
+!server/uploads/.gitkeep
+logs/
+*.log
+npm-debug.log*
+
+# Test output
+coverage/
+.vitest/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

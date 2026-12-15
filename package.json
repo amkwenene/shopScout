@@ -1,0 +1,29 @@
+{
+  "name": "shopscout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopScout - a multi-store product discovery and advertising website for Makro and Leroy Merlin.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run prisma:generate -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "db:migrate": "npm run prisma:migrate -w server",
+    "db:deploy": "npm run prisma:deploy -w server",
+    "db:seed": "npm run prisma:seed -w server",
+    "db:reset": "npm run prisma:reset -w server",
+    "db:studio": "npm run prisma:studio -w server",
+    "images": "node scripts/generate-seed-images.mjs",
+    "test": "npm run test -w server"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "lucide-static": "^1.91.0"
+  }
+}

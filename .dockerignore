@@ -1,0 +1,34 @@
+# Dependencies and build output are recreated inside the image
+node_modules
+**/node_modules
+client/dist
+server/public
+
+# Local environment files and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Local uploads and logs
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+npm-debug.log*
+
+# Version control, editors and OS files
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Documentation and non-runtime files
+docs
+README.md
+coverage
+.vitest

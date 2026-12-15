@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Lawn Mower illustration">
+  <defs>
+    <linearGradient id="bg-lawn-mower-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14532D"/>
+      <stop offset="1" stop-color="#15803D"/>
+    </linearGradient>
+    <radialGradient id="bg-lawn-mower-1-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FDE047" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FDE047" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bg-lawn-mower-1-dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#FFFFFF" opacity="0.1"/>
+    </pattern>
+    <filter id="bg-lawn-mower-1-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg-lawn-mower-1)"/>
+  <rect width="1200" height="900" fill="url(#bg-lawn-mower-1-dots)"/>
+  <circle cx="230" cy="170" r="390" fill="url(#bg-lawn-mower-1-glow)"/>
+  <circle cx="1040" cy="760" r="310" fill="#FDE047" opacity="0.1"/>
+
+  <!-- brand row -->
+  <g transform="translate(64 56)">
+    <rect width="46" height="46" rx="14" fill="#FDE047"/>
+    <path d="M13 24.5 20 32l13-16" fill="none" stroke="#0F172A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="62" y="32" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">ShopScout</text>
+  </g>
+  <g transform="translate(900 58)">
+    <rect width="236" height="46" rx="23" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+    <text x="118" y="31" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" letter-spacing="2.2">GARDEN</text>
+  </g>
+
+  <!-- main product panel -->
+  <g filter="url(#bg-lawn-mower-1-shadow)">
+    <rect x="350" y="118" width="500" height="500" rx="96" fill="#FFFFFF" stroke="rgba(15,23,42,0.06)" stroke-width="3"/>
+  </g>
+  <circle cx="600" cy="368" r="196" fill="none" stroke="#15803D" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="4 16" stroke-linecap="round"/>
+  <circle cx="600" cy="368" r="152" fill="#FDE047" opacity="0.2"/>
+  <g transform="translate(468 236) scale(11)" fill="none" stroke="#14532D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20" />
+  <path d="M16 18h-5" />
+  <path d="M18 5a1 1 0 0 0-1 1v5.573" />
+  <path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246" />
+  <path d="M4 11V4" />
+  <path d="M7 15h.01" />
+  <path d="M8 10.1V4" />
+  <circle cx="18" cy="18" r="2" />
+  <circle cx="7" cy="15" r="5" /></g>
+
+  <!-- decorative accents -->
+  <g transform="translate(322 184) scale(2.75)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></g>
+  <g transform="translate(802 556)">
+    <circle r="45" fill="#FDE047"/>
+    <g transform="translate(-23 -23) scale(1.9166666666666667)" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
+  <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+  <path d="M5 21h14" /></g>
+  </g>
+
+  <!-- floating cards / highlight strip -->
+  
+    <g transform="translate(72 250)">
+      <rect width="236" height="104" rx="26" fill="#FFFFFF" opacity="0.97"/>
+      <rect width="236" height="104" rx="26" fill="none" stroke="rgba(15,23,42,0.06)" stroke-width="2"/>
+      <circle cx="48" cy="52" r="24" fill="#D71920" opacity="0.14"/>
+      <circle cx="48" cy="52" r="9" fill="#D71920"/>
+      <text x="86" y="46" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="600" fill="#64748B">Available at</text>
+      <text x="86" y="77" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#0F172A">Makro</text>
+    </g>
+    <g transform="translate(892 520)">
+      <rect width="236" height="104" rx="26" fill="#FFFFFF" opacity="0.97"/>
+      <rect width="236" height="104" rx="26" fill="none" stroke="rgba(15,23,42,0.06)" stroke-width="2"/>
+      <circle cx="48" cy="52" r="24" fill="#00843D" opacity="0.14"/>
+      <circle cx="48" cy="52" r="9" fill="#00843D"/>
+      <text x="86" y="46" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="600" fill="#64748B">Also at</text>
+      <text x="86" y="77" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#0F172A">Leroy Merlin</text>
+    </g>
+
+  <!-- subtle footer mark (product titles are rendered by the UI, keeping images reusable) -->
+  <g transform="translate(600 838)" opacity="0.85">
+    <line x1="-150" y1="0" x2="-26" y2="0" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <circle cx="0" cy="0" r="5" fill="#FDE047"/>
+    <line x1="26" y1="0" x2="150" y2="0" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shopscout}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shopscout_local_password}
+      POSTGRES_DB: ${POSTGRES_DB:-shopscout}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-shopscout}:${POSTGRES_PASSWORD:-shopscout_local_password}@db:5432/${POSTGRES_DB:-shopscout}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-me-in-production-9f2b7c41a8e3d65f}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      # Keep false for local HTTP access on localhost. Set true behind HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:5000}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@shopscout.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@12345}
+      SEED_SAMPLE_DATA: ${SEED_SAMPLE_DATA:-true}
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-}
+      UPLOAD_DIR: /app/server/uploads
+      CLIENT_DIST_PATH: /app/client/dist
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-5}
+      MAX_GALLERY_IMAGES: ${MAX_GALLERY_IMAGES:-6}
+    ports:
+      - "${APP_PORT:-5000}:5000"
+    volumes:
+      - uploads:/app/server/uploads
+
+volumes:
+  pgdata:
+  uploads:

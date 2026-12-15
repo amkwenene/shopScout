@@ -1,0 +1,17 @@
+{
+  "name": "ShopScout",
+  "short_name": "ShopScout",
+  "description": "Discover products and buy from trusted partner stores.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0b1f4b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

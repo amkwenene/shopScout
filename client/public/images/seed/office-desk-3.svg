@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Office Desk illustration">
+  <defs>
+    <linearGradient id="bg-office-desk-3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <radialGradient id="bg-office-desk-3-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#334155" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#334155" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bg-office-desk-3-dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#0F172A" opacity="0.08"/>
+    </pattern>
+    <filter id="bg-office-desk-3-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#0F172A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg-office-desk-3)"/>
+  <rect width="1200" height="900" fill="url(#bg-office-desk-3-dots)"/>
+  <circle cx="230" cy="170" r="390" fill="url(#bg-office-desk-3-glow)"/>
+  <circle cx="1040" cy="760" r="310" fill="#334155" opacity="0.16"/>
+
+  <!-- brand row -->
+  <g transform="translate(64 56)">
+    <rect width="46" height="46" rx="14" fill="#334155"/>
+    <path d="M13 24.5 20 32l13-16" fill="none" stroke="#0F172A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="62" y="32" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" fill="#0F172A" letter-spacing="-0.5">ShopScout</text>
+  </g>
+  <g transform="translate(900 58)">
+    <rect width="236" height="46" rx="23" fill="rgba(15,23,42,0.06)" stroke="rgba(15,23,42,0.08)" stroke-width="2"/>
+    <text x="118" y="31" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A" letter-spacing="2.2">FURNITURE</text>
+  </g>
+
+  <!-- main product panel -->
+  <g filter="url(#bg-office-desk-3-shadow)">
+    <rect x="350" y="118" width="500" height="500" rx="96" fill="#FFFFFF" stroke="rgba(15,23,42,0.06)" stroke-width="3"/>
+  </g>
+  <circle cx="600" cy="368" r="196" fill="none" stroke="#334155" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="4 16" stroke-linecap="round"/>
+  <circle cx="600" cy="368" r="152" fill="#334155" opacity="0.24"/>
+  <g transform="translate(468 236) scale(11)" fill="none" stroke="#F8FAFC" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M3 9h18" />
+  <path d="M9 3v18" />
+  <rect x="3" y="3" width="18" height="18" rx="2" /></g>
+
+  <!-- decorative accents -->
+  <g transform="translate(322 184) scale(2.75)" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></g>
+  <g transform="translate(802 556)">
+    <circle r="45" fill="#334155"/>
+    <g transform="translate(-23 -23) scale(1.9166666666666667)" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z" />
+  <path d="m14.207 4.793-3.414 3.414" />
+  <path d="M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+  <path d="m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18" /></g>
+  </g>
+
+  <!-- floating cards / highlight strip -->
+  
+    <g transform="translate(64 264)">
+      <rect width="236" height="104" rx="26" fill="#FFFFFF" opacity="0.97"/>
+      <rect width="236" height="104" rx="26" fill="none" stroke="rgba(15,23,42,0.06)" stroke-width="2"/>
+      <circle cx="48" cy="52" r="24" fill="#E2E8F0" opacity="0.14"/>
+      <circle cx="48" cy="52" r="9" fill="#E2E8F0"/>
+      <text x="86" y="46" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="600" fill="#64748B">Category</text>
+      <text x="86" y="77" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#0F172A">Furniture</text>
+    </g>
+    <g transform="translate(900 530)">
+      <rect width="236" height="104" rx="26" fill="#FFFFFF" opacity="0.97"/>
+      <rect width="236" height="104" rx="26" fill="none" stroke="rgba(15,23,42,0.06)" stroke-width="2"/>
+      <circle cx="48" cy="52" r="24" fill="#E2E8F0" opacity="0.14"/>
+      <circle cx="48" cy="52" r="9" fill="#E2E8F0"/>
+      <text x="86" y="46" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="600" fill="#64748B">Price</text>
+      <text x="86" y="77" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#0F172A">ZAR</text>
+    </g>
+
+  <!-- subtle footer mark (product titles are rendered by the UI, keeping images reusable) -->
+  <g transform="translate(600 838)" opacity="0.7">
+    <line x1="-150" y1="0" x2="-26" y2="0" stroke="#0F172A" stroke-opacity="0.3" stroke-width="2"/>
+    <circle cx="0" cy="0" r="5" fill="#334155"/>
+    <line x1="26" y1="0" x2="150" y2="0" stroke="#0F172A" stroke-opacity="0.3" stroke-width="2"/>
+  </g>
+</svg>

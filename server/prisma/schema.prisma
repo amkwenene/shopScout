@@ -1,0 +1,108 @@
+// ShopScout Prisma schema
+// Run `npx prisma migrate dev` during development and `npx prisma migrate deploy` in production.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum StoreName {
+  MAKRO
+  LEROY_MERLIN
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique @db.VarChar(50)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  role      Role     @default(USER)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique @db.VarChar(80)
+  slug      String    @unique @db.VarChar(100)
+  icon      String    @default("grid") @db.VarChar(40)
+  createdAt DateTime  @default(now()) @map("created_at")
+  products  Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id               Int            @id @default(autoincrement())
+  name             String         @db.VarChar(160)
+  slug             String         @unique @db.VarChar(180)
+  shortDescription String         @map("short_description") @db.VarChar(220)
+  description      String         @db.Text
+  price            Decimal        @db.Decimal(10, 2)
+  image            String         @db.VarChar(500)
+  categoryId       Int            @map("category_id")
+  makroUrl         String?        @map("makro_url") @db.VarChar(1000)
+  leroyMerlinUrl   String?        @map("leroy_merlin_url") @db.VarChar(1000)
+  featured         Boolean        @default(false)
+  rating           Decimal        @default(0) @db.Decimal(2, 1)
+  specs            Json?
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+  category         Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images           ProductImage[]
+  views            ProductView[]
+  clicks           ProductClick[]
+
+  @@index([categoryId])
+  @@index([featured])
+  @@index([createdAt])
+  @@index([name])
+  @@map("products")
+}
+
+model ProductImage {
+  id        Int      @id @default(autoincrement())
+  productId Int      @map("product_id")
+  url       String   @db.VarChar(500)
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("product_images")
+}
+
+model ProductView {
+  id        Int      @id @default(autoincrement())
+  productId Int      @map("product_id")
+  viewedAt  DateTime @default(now()) @map("viewed_at")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, viewedAt])
+  @@index([viewedAt])
+  @@map("product_views")
+}
+
+model ProductClick {
+  id        Int        @id @default(autoincrement())
+  productId Int        @map("product_id")
+  storeName StoreName  @map("store_name")
+  clickedAt DateTime   @default(now()) @map("clicked_at")
+  product   Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, clickedAt])
+  @@index([storeName])
+  @@index([clickedAt])
+  @@map("product_clicks")
+}
